@@ -1,11 +1,19 @@
 const express = require("express");
+
+// Import the authentication middleware
+const { protect } = require("../Middleware/auth");
+
+// improt the authorization middleware
+const { authorize } = require("../Middleware/role");
+
 const router = express.Router();
 
 // Import the product controller
 const productController = require("../Controllers/ProductController");
 
+
 // define the routes
-router.post("/createproduct", productController.createProduct);
+router.post("/createproduct", protect, authorize("superadmin"), productController.createProduct);
 
 router.put("/updateproduct/:id", productController.updateProduct);
 
